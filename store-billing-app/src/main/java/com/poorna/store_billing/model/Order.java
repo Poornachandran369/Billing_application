@@ -17,10 +17,11 @@ public class Order {
     @Timestamp
     private LocalDateTime timeOfOrder;
 
-    private Long productId;
+    @JoinTable(name = "user_id")
+    private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "customerId")
+    @OneToOne
+    @JoinTable(name = "customerId")
     private Customer customer;
 
     @OneToOne
@@ -60,14 +61,6 @@ public class Order {
 
     public void setTimeOfOrder(LocalDateTime timeOfOrder) {
         this.timeOfOrder = timeOfOrder;
-    }
-
-    public Long getProductId() {
-        return productId;
-    }
-
-    public void setProductId(Long productId) {
-        this.productId = productId;
     }
 
 

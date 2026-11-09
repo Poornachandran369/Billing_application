@@ -12,8 +12,19 @@ public class OrderItem {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long Id;
 
-    @OneToMany
-    private List<Product> product;
+    @OneToMany(mappedBy = "product")
+    private Product product;
+
+    @OneToMany(mappedBy = "order")
+    private Order order;
+
+    public Product getProducts() {
+        return product;
+    }
+
+    public void setProducts(Product products) {
+        this.product = products;
+    }
 
     public Long getOrderItemId() {
         return Id;

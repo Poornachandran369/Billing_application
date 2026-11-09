@@ -7,15 +7,14 @@ import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class User {
-
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     @Id
     Long Id;
 
-    @Min(value = 3, message = "User name is too short." )
-    @Max(value = 50, message = "User name is too long")
-
+    @Min (value = 3, message = "User name is too short." )
+    @Max (value = 50, message = "User name is too long")
     @NotBlank
-    @Column(unique = true, nullable = false)
+    @Column (nullable = false)
     String name;
 
     private String mobileNumber;
@@ -23,8 +22,9 @@ public class User {
     private String email;
 
     @OneToOne
-    @JoinTable(name = "userId")
+    @JoinTable (name = "userId")
     private Account account;
+
 
     public Long getId() {
         return Id;

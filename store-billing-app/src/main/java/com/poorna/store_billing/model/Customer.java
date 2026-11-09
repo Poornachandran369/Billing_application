@@ -30,8 +30,9 @@ public class Customer {
     private String email;
 
     @OneToOne
-    @JoinColumn(name = "customerId")
+    @JoinColumn(name = "order_id")
     private Account account;
+
 
     public String getEmail() {
         return email;
