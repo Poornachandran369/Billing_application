@@ -17,6 +17,8 @@ public class Order {
     @Timestamp
     private LocalDateTime timeOfOrder;
 
+    private BigDecimal totalAmount;
+
     @JoinTable(name = "user_id")
     private User user;
 
@@ -24,12 +26,9 @@ public class Order {
     @JoinTable(name = "customerId")
     private Customer customer;
 
-    @OneToOne
+    @OneToMany
     @JoinTable(name = "orderItemId")
     private OrderItem orderItem;
-
-    private BigDecimal totalAmount;
-
 
     public BigDecimal getTotalAmount() {
         return totalAmount;

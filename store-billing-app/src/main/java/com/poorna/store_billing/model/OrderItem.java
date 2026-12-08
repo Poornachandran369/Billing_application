@@ -7,16 +7,31 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Entity
+@Table(name = "order_item")
 public class OrderItem {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long Id;
 
-    @OneToMany(mappedBy = "product")
+    private BigDecimal unitPrice;
+
+    private BigDecimal subTotal;
+
+    @ManyToOne
     private Product product;
 
-    @OneToMany(mappedBy = "order")
+    @ManyToOne
     private Order order;
+
+    //-----getters and setters------
+
+    public BigDecimal getSubTotal() {
+        return subTotal;
+    }
+
+    public void setSubTotal(BigDecimal subTotal) {
+        this.subTotal = subTotal;
+    }
 
     public Product getProducts() {
         return product;
@@ -28,6 +43,13 @@ public class OrderItem {
 
     public Long getOrderItemId() {
         return Id;
+    }
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
     }
 
     public void setOrderItemId(Long orderItemId) {
