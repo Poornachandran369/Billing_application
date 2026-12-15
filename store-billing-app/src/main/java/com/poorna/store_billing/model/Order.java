@@ -19,16 +19,10 @@ public class Order {
 
     private BigDecimal totalAmount;
 
-    @JoinTable(name = "user_id")
-    private User user;
 
-    @OneToOne
-    @JoinTable(name = "customerId")
-    private Customer customer;
 
-    @OneToMany
-    @JoinTable(name = "orderItemId")
-    private OrderItem orderItem;
+    @OneToMany(mappedBy = "order")
+    private List<OrderItem> orderItem;
 
     public BigDecimal getTotalAmount() {
         return totalAmount;
@@ -46,13 +40,6 @@ public class Order {
         this.id = id;
     }
 
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
 
     public LocalDateTime getTimeOfOrder() {
         return timeOfOrder;

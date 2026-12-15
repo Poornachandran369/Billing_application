@@ -7,7 +7,6 @@ import java.math.BigDecimal;
 
 public class ProductResponseDTO {
 
-    private Long id;
     private String productName;
     private BigDecimal unitPrice;
     private Integer stockQuantity;
@@ -20,7 +19,6 @@ public class ProductResponseDTO {
 
         ProductResponseDTO dto = new ProductResponseDTO();
 
-        dto.setId(product.getId());
         dto.setProductName(product.getProductName());
         dto.setUnitPrice(product.getUnitPrice());
         dto.setStockQuantity(product.getStockQuantity());
@@ -29,14 +27,6 @@ public class ProductResponseDTO {
         dto.setActive(product.getActive());
 
         return dto;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getProductName() {

@@ -29,6 +29,20 @@ public class ProductRequestDTO {
     @Size(max = 250, message = "Description cannot exceed 250 characters")
     private String description;
 
+    public Product toProduct() {
+        Product product = new Product();
+
+        product.setProductName(this.productName);
+        product.setUnitPrice(this.unitPrice);
+        product.setStockQuantity(this.stockQuantity);
+        product.setSku(this.sku);
+        product.setDescription(this.description);
+
+        return product;
+    }
+
+    //getters and setters
+
     public String getDescription() {
         return description;
     }
@@ -45,17 +59,7 @@ public class ProductRequestDTO {
         this.productName = productName;
     }
 
-    public Product toProduct() {
-        Product product = new Product();
 
-        product.setProductName(this.productName);
-        product.setUnitPrice(this.unitPrice);
-        product.setStockQuantity(this.stockQuantity);
-        product.setSku(this.sku);
-        product.setDescription(this.description);
-
-        return product;
-    }
 
     public String getSku() {
         return sku;

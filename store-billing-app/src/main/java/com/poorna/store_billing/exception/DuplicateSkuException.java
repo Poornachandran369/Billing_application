@@ -1,4 +1,4 @@
-package com.poorna.store_billing.exception.custom;
+package com.poorna.store_billing.exception;
 
 public class DuplicateSkuException extends RuntimeException {
 
