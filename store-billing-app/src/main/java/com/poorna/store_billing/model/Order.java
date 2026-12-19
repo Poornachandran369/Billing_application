@@ -1,9 +1,14 @@
 package com.poorna.store_billing.model;
 
 import jakarta.persistence.*;
-import jdk.jfr.Timestamp;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -14,22 +19,47 @@ public class Order {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Timestamp
+    @CreationTimestamp
     private LocalDateTime timeOfOrder;
 
-    private BigDecimal totalAmount;
+    @DecimalMin(value = "0", message = "Total amount can't be less than zero")
+    private BigDecimal totalAmount = BigDecimal.ZERO;
 
 
+    @NotEmpty
+    @NotNull
+    @OneToMany(
+            mappedBy = "order",
+            cascade = CascadeType.PERSIST)
+    private List<OrderItem> orderItems = new ArrayList<>();
 
-    @OneToMany(mappedBy = "order")
-    private List<OrderItem> orderItem;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Customer customer;
 
-    public BigDecimal getTotalAmount() {
-        return totalAmount;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User user;
+
+    public void addOrderItems(OrderItem item) {
+        orderItems.add(item);
+        item.setOrder(this);
     }
 
-    public void setTotalAmount(BigDecimal totalAmount) {
-        this.totalAmount = totalAmount;
+    // getters and setters
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
     public Long getId() {
@@ -40,6 +70,13 @@ public class Order {
         this.id = id;
     }
 
+    public List<OrderItem> getOrderItem() {
+        return orderItems;
+    }
+
+    public void setOrderItems(List<OrderItem> orderItems) {
+        this.orderItems = orderItems;
+    }
 
     public LocalDateTime getTimeOfOrder() {
         return timeOfOrder;
@@ -49,6 +86,13 @@ public class Order {
         this.timeOfOrder = timeOfOrder;
     }
 
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
 
     public Order(){}
 }

@@ -21,12 +21,11 @@ public class Customer {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String mobileNumber;
 
-
-    private String town;
-
+    @Email
+    @Column(nullable = true)
     private String email;
 
     @OneToOne
@@ -64,14 +63,6 @@ public class Customer {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getTown() {
-        return town;
-    }
-
-    public void setTown(String town) {
-        this.town = town;
     }
 
     public String getMobileNumber() {

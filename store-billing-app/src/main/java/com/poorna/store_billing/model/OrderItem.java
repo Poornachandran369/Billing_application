@@ -25,10 +25,10 @@ public class OrderItem {
     @Min(value = 1, message = "Quantity can not be less than one")
     private Integer quantity;
 
-    private BigDecimal unitPrice;
+    private BigDecimal unitPrice;//should be set automatically
 
     @NotNull
-    private BigDecimal subTotal;
+    private BigDecimal subTotal;//should be calculated automatically
 
     @PrePersist
     @PreUpdate
@@ -41,6 +41,18 @@ public class OrderItem {
 
     //-----getters and setters------
 
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        if(product == null){
+            throw new IllegalArgumentException("Product cannot be null");
+        }
+        this.product = product;
+        this.unitPrice = product.getUnitPrice();
+    }
+
     public Integer getQuantity() {
         return quantity;
     }
@@ -48,7 +60,6 @@ public class OrderItem {
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
-
 
     public BigDecimal getSubTotal() {
         return subTotal;
@@ -72,18 +83,6 @@ public class OrderItem {
 
     public void setOrder(Order order) {
         this.order = order;
-    }
-
-    public Product getProduct() {
-        return product;
-    }
-
-    public void setProduct(Product product) {
-        if(product == null){
-            throw new IllegalArgumentException("Product cannot be null");
-        }
-        this.product = product;
-        this.unitPrice = product.getUnitPrice();
     }
 
     public BigDecimal getUnitPrice() {

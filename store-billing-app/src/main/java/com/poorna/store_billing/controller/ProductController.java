@@ -5,12 +5,14 @@ import com.poorna.store_billing.dto.request.ProductUpdateDTO;
 import com.poorna.store_billing.dto.response.ProductResponseDTO;
 import com.poorna.store_billing.model.Product;
 import com.poorna.store_billing.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/product")
+@Valid
 public class ProductController {
 
     private final ProductService productService;
